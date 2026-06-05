@@ -15,6 +15,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
+  userScalable: false,
 };
 
 export const metadata: Metadata = {
@@ -26,6 +27,9 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "default",
     title: "FollowBack",
+  },
+  formatDetection: {
+    telephone: false,
   },
 };
 

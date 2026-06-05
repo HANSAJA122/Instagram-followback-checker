@@ -284,9 +284,14 @@ export function Analyzer() {
 
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-5xl font-bold mb-4">{result ? 'Analyzer' : 'Upload Instagram Export'}</h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto px-4">
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto px-4 mb-4">
             Choose ZIP upload for the easiest experience, or switch to manual files if needed.
           </p>
+          {!result && (
+            <div className="inline-block bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-xl text-sm text-blue-200 backdrop-blur-md">
+              <span className="font-semibold text-blue-400">Mobile Tip:</span> ZIP upload is recommended on mobile. Manual JSON/HTML upload is available as a backup.
+            </div>
+          )}
         </div>
 
         <AnimatePresence mode="wait">

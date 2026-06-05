@@ -142,6 +142,13 @@ export function InstallGuide() {
           </button>
         </div>
 
+        <div className="mt-8 text-center">
+          <p className="inline-flex items-center gap-2 text-sm text-slate-400 bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-xl">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Installed app mode still processes everything locally on your device. Your Instagram export is never uploaded.
+          </p>
+        </div>
+
         {/* iOS Manual Guide Overlay */}
         <AnimatePresence>
           {showIosGuide && (

@@ -210,7 +210,16 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
   };
 
   const handleExportCSV = () => {
-    exportToCSV(filteredUsers, `${title.replace(/\s+/g, '_').toLowerCase()}_export`);
+    try {
+      exportToCSV(filteredUsers, `${title.replace(/\s+/g, '_').toLowerCase()}_export`);
+    } catch (err) {
+      const isMobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
+      if (isMobile) {
+        showToast('CSV Export may be limited on this mobile device.');
+      } else {
+        showToast('Failed to export CSV.');
+      }
+    }
   };
 
   const handleManualCheck = useCallback((username: string) => {
