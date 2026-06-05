@@ -2,8 +2,8 @@ import { ShieldAlert } from 'lucide-react';
 
 export function PrivacyNotice() {
   return (
-    <section id="privacy" className="py-12 px-4 border-t border-white/10 bg-white/[0.02]">
-      <div className="max-w-3xl mx-auto text-center">
+    <section id="privacy" className="py-12 px-4 relative z-10">
+      <div className="glass-panel max-w-3xl mx-auto text-center p-8 md:p-12">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
           <ShieldAlert className="w-8 h-8 text-emerald-400" />
         </div>

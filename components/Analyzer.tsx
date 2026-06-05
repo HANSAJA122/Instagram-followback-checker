@@ -299,25 +299,25 @@ export function Analyzer() {
               className="max-w-3xl mx-auto"
             >
               {/* Upload Content Card */}
-              <div className="bg-white/5 border border-white/10 rounded-3xl p-4 md:p-6 transition-all duration-300">
+              <div className="glass-panel p-4 md:p-8 transition-all duration-300">
                 {/* Switcher */}
                 <div className="flex justify-center mb-8">
-                  <div className="bg-black/20 p-1.5 rounded-xl inline-flex gap-1 border border-white/5 relative">
+                  <div className="bg-black/30 p-1.5 rounded-2xl inline-flex gap-1 border border-white/5 shadow-inner relative backdrop-blur-xl">
                     <button
                       onClick={() => setActiveUploadTab('zip')}
-                      className={cn("relative z-10 px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300", activeUploadTab === 'zip' ? "text-white" : "text-slate-400 hover:text-slate-200")}
+                      className={cn("relative z-10 px-6 py-2.5 rounded-xl text-sm font-medium transition-all duration-300", activeUploadTab === 'zip' ? "text-white" : "text-slate-400 hover:text-slate-200")}
                     >
                       {activeUploadTab === 'zip' && (
-                        <motion.div layoutId="uploadTabIndicator" className="absolute inset-0 bg-primary rounded-lg -z-10 shadow-lg shadow-primary/25" />
+                        <motion.div layoutId="uploadTabIndicator" className="absolute inset-0 bg-white/10 border border-white/10 rounded-xl -z-10 shadow-md backdrop-blur-md" />
                       )}
                       ZIP Upload
                     </button>
                     <button
                       onClick={() => setActiveUploadTab('manual')}
-                      className={cn("relative z-10 px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300", activeUploadTab === 'manual' ? "text-white" : "text-slate-400 hover:text-slate-200")}
+                      className={cn("relative z-10 px-6 py-2.5 rounded-xl text-sm font-medium transition-all duration-300", activeUploadTab === 'manual' ? "text-white" : "text-slate-400 hover:text-slate-200")}
                     >
                       {activeUploadTab === 'manual' && (
-                        <motion.div layoutId="uploadTabIndicator" className="absolute inset-0 bg-primary rounded-lg -z-10 shadow-lg shadow-primary/25" />
+                        <motion.div layoutId="uploadTabIndicator" className="absolute inset-0 bg-white/10 border border-white/10 rounded-xl -z-10 shadow-md backdrop-blur-md" />
                       )}
                       Manual Files
                     </button>

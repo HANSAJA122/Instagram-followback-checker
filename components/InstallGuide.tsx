@@ -71,8 +71,8 @@ export function InstallGuide() {
   if (isStandalone) return null; // Don't show if already installed
 
   return (
-    <section className="py-20 px-4 bg-black/20 border-t border-white/5 relative overflow-hidden">
-      <div className="absolute inset-0 bg-primary/5 blur-3xl opacity-50 rounded-full w-[800px] h-[300px] left-1/2 -translate-x-1/2 -top-[150px] pointer-events-none" />
+    <section className="py-20 px-4 relative z-10">
+      <div className="absolute inset-0 bg-primary/5 blur-[150px] opacity-30 rounded-full w-[800px] h-[300px] left-1/2 -translate-x-1/2 -top-[150px] pointer-events-none" />
       
       <div className="max-w-4xl mx-auto relative z-10">
         <div className="text-center mb-12">
@@ -84,8 +84,8 @@ export function InstallGuide() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* PC Card */}
-          <div className="bg-white/5 border border-white/10 rounded-3xl p-6 text-center hover:bg-white/10 transition-colors">
-            <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-blue-500/20 text-blue-400">
+          <div className="glass-panel p-6 text-center hover:-translate-y-1 transition-all duration-300">
+            <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-blue-500/20 text-blue-400 shadow-[inset_0_0_10px_rgba(59,130,246,0.2)]">
               <Monitor className="w-6 h-6" />
             </div>
             <h3 className="font-bold mb-2">Desktop / Laptop</h3>
@@ -95,8 +95,8 @@ export function InstallGuide() {
           </div>
 
           {/* Android Card */}
-          <div className="bg-white/5 border border-white/10 rounded-3xl p-6 text-center hover:bg-white/10 transition-colors">
-            <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 text-emerald-400">
+          <div className="glass-panel p-6 text-center hover:-translate-y-1 transition-all duration-300">
+            <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 text-emerald-400 shadow-[inset_0_0_10px_rgba(16,185,129,0.2)]">
               <SmartphoneNfc className="w-6 h-6" />
             </div>
             <h3 className="font-bold mb-2">Android</h3>
@@ -108,8 +108,8 @@ export function InstallGuide() {
           </div>
 
           {/* iPhone Card */}
-          <div className="bg-white/5 border border-white/10 rounded-3xl p-6 text-center hover:bg-white/10 transition-colors">
-            <div className="w-12 h-12 bg-slate-200/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-slate-200/20 text-slate-200">
+          <div className="glass-panel p-6 text-center hover:-translate-y-1 transition-all duration-300">
+            <div className="w-12 h-12 bg-slate-200/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-slate-200/20 text-slate-200 shadow-[inset_0_0_10px_rgba(226,232,240,0.1)]">
               <Smartphone className="w-6 h-6" />
             </div>
             <h3 className="font-bold mb-2">iPhone (iOS)</h3>
@@ -126,7 +126,7 @@ export function InstallGuide() {
           {(deferredPrompt || isIOS) && (
             <button
               onClick={handleInstallClick}
-              className="px-8 py-4 bg-primary text-white rounded-2xl font-bold flex items-center gap-3 hover:bg-primary-hover hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/25 w-full sm:w-auto justify-center"
+              className="group relative px-8 py-4 bg-primary/80 backdrop-blur-md text-white border border-white/20 rounded-2xl font-bold flex items-center gap-3 transition-all shadow-[0_0_30px_rgba(99,102,241,0.3)] hover:shadow-[0_0_40px_rgba(99,102,241,0.5)] w-full sm:w-auto justify-center hover:-translate-y-1"
             >
               <Download className="w-5 h-5" />
               Install App Now
@@ -135,7 +135,7 @@ export function InstallGuide() {
 
           <button
             onClick={handleShare}
-            className="px-8 py-4 bg-white/5 text-white border border-white/10 rounded-2xl font-bold flex items-center gap-3 hover:bg-white/10 transition-all w-full sm:w-auto justify-center"
+            className="glass-button px-8 py-4 text-white font-bold flex items-center gap-3 w-full sm:w-auto justify-center hover:-translate-y-1"
           >
             <Share2 className="w-5 h-5" />
             {canShare ? 'Share App' : 'Copy Link'}

@@ -14,8 +14,11 @@
 
 @layer base {
   :root {
-    --background: #020617; /* Slate 950 */
+    --background: #020617; /* Slate 950 base */
     --foreground: #f8fafc; /* Slate 50 */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
   }
 }
 
@@ -25,6 +28,27 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reusable Glass Classes */
+.glass-panel {
+  @apply bg-[var(--glass-bg)] border border-[var(--glass-border)] backdrop-blur-xl shadow-2xl rounded-3xl;
+}
+
+.glass-button {
+  @apply bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 backdrop-blur-md transition-all shadow-lg rounded-xl;
+}
+
+/* Soft ambient animation */
+@keyframes ambient-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-ambient {
+  animation: ambient-drift 20s ease-in-out infinite;
 }
 
 /* Custom Scrollbar */
@@ -38,11 +62,15 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 

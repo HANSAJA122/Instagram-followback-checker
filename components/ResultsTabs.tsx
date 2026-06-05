@@ -32,10 +32,10 @@ export function ResultsTabs({ activeTab, onChange, counts }: ResultsTabsProps) {
             key={tab.id}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "px-4 py-2 rounded-lg text-sm font-medium transition-all border flex items-center",
+              "px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 border flex items-center shadow-sm",
               isActive 
-                ? tab.color 
-                : "bg-transparent text-slate-400 border-transparent hover:bg-white/5 hover:text-slate-200"
+                ? `${tab.color} backdrop-blur-md shadow-inner` 
+                : "bg-white/[0.02] text-slate-400 border-white/5 hover:bg-white/[0.08] hover:text-slate-200"
             )}
           >
             {tab.label}

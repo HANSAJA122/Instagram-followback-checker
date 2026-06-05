@@ -18,11 +18,11 @@ export function StatsCard({ title, value, icon: Icon, colorClass, delay = 0 }: S
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, delay }}
-      className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl p-6 relative overflow-hidden group"
+      className="glass-panel p-6 relative overflow-hidden group hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-300"
     >
       {/* Hover gradient effect */}
       <div className={cn(
-        "absolute -right-12 -top-12 w-32 h-32 rounded-full blur-[50px] opacity-20 group-hover:opacity-40 transition-opacity",
+        "absolute -right-12 -top-12 w-32 h-32 rounded-full blur-[60px] opacity-30 group-hover:opacity-60 transition-opacity duration-500",
         colorClass.replace('text-', 'bg-')
       )} />
 

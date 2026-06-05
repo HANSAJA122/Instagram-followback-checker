@@ -5,10 +5,7 @@ import { ArrowRight, Lock, UploadCloud } from 'lucide-react';
 
 export function Hero() {
   return (
-    <section id="home" className="pt-32 pb-16 px-4 relative overflow-hidden">
-      {/* Background gradients */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[300px] bg-accent/20 blur-[100px] rounded-full pointer-events-none" />
+    <section id="home" className="pt-32 pb-16 px-4 relative z-10">
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
@@ -47,15 +44,16 @@ export function Hero() {
         >
           <a
             href="#analyzer"
-            className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 text-white bg-primary hover:bg-primary-hover rounded-xl font-medium transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_30px_rgba(99,102,241,0.6)] overflow-hidden"
+            className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 text-white bg-primary/80 backdrop-blur-md hover:bg-primary border border-white/20 rounded-2xl font-bold transition-all shadow-[0_0_30px_rgba(99,102,241,0.3)] hover:shadow-[0_0_40px_rgba(99,102,241,0.5)] overflow-hidden hover:-translate-y-1"
           >
             <UploadCloud className="w-5 h-5 relative z-10" />
             <span className="relative z-10">Upload ZIP File</span>
+            <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity" />
           </a>
           
           <a
             href="#export-guide"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-medium transition-colors"
+            className="glass-button inline-flex items-center justify-center gap-2 px-8 py-4 text-slate-200 font-medium hover:-translate-y-1"
           >
             Guide Me to Export Data
             <ArrowRight className="w-4 h-4" />

@@ -157,7 +157,7 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
   };
 
   return (
-    <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl overflow-hidden flex flex-col h-[600px] relative">
+    <div className="glass-panel overflow-hidden flex flex-col h-[600px] relative">
       {/* Toast Notification */}
       <AnimatePresence>
         {toastMessage && (
@@ -183,7 +183,7 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
               placeholder="Search usernames..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-xl focus:outline-none focus:border-primary/50 text-sm transition-colors"
+              className="w-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-xl focus:outline-none focus:border-white/30 focus:bg-white/5 text-sm transition-all backdrop-blur-md"
             />
           </div>
           
@@ -203,14 +203,14 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
         <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 hide-scrollbar flex-wrap">
           <button
             onClick={() => setSortOrder(prev => prev === 'asc' ? 'desc' : 'asc')}
-            className="px-3 py-2 text-sm bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors whitespace-nowrap"
+            className="glass-button px-3 py-2 text-sm whitespace-nowrap"
           >
             Sort {sortOrder === 'asc' ? 'A-Z' : 'Z-A'}
           </button>
           
           <button
             onClick={handleExportCSV}
-            className="px-3 py-2 text-sm bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors flex items-center gap-2 whitespace-nowrap"
+            className="glass-button px-3 py-2 text-sm flex items-center gap-2 whitespace-nowrap"
           >
             <Download className="w-4 h-4" /> Export
           </button>
@@ -235,7 +235,7 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
             <button
               onClick={handleOpenProfiles}
               disabled={selectedUsers.size === 0}
-              className="px-4 py-2 text-sm bg-primary border border-primary/50 text-white rounded-lg hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2 whitespace-nowrap"
+              className="px-4 py-2 text-sm bg-primary/80 backdrop-blur-md border border-white/20 text-white rounded-xl hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 whitespace-nowrap shadow-lg"
             >
               <ExternalLink className="w-4 h-4" /> Open Selected ({selectedUsers.size})
             </button>
@@ -284,8 +284,8 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   key={user.username}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-4 rounded-xl transition-colors border sm:border-transparent ${
-                    selectedUsers.has(user.username) ? 'bg-primary/10 border-primary/20' : 'hover:bg-white/5 border-white/5 bg-white/[0.02] sm:bg-transparent'
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-4 rounded-xl transition-all duration-300 border sm:border-transparent ${
+                    selectedUsers.has(user.username) ? 'bg-primary/20 border-primary/30 shadow-inner' : 'hover:bg-white/[0.04] border-white/5 bg-white/[0.01] sm:bg-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-4">

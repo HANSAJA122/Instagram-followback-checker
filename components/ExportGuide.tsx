@@ -22,7 +22,7 @@ export function ExportGuide() {
           <p className="text-slate-400 text-lg">Follow these steps to safely export your data from Instagram.</p>
         </div>
 
-        <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        <div className="glass-panel p-8 md:p-12 relative overflow-hidden group">
           {/* Subtle background glow */}
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 blur-[100px] rounded-full" />
           
@@ -60,7 +60,7 @@ export function ExportGuide() {
                   href="https://accountscenter.instagram.com/info_and_permissions/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-white text-black hover:bg-slate-200 rounded-xl font-medium transition-colors"
+                  className="glass-button w-full px-6 py-3 text-white flex justify-center items-center gap-2"
                 >
                   Open Accounts Center
                   <ExternalLink className="w-4 h-4" />

@@ -49,11 +49,11 @@ export function ZipUploader({ onUpload, isProcessing, error, success }: ZipUploa
         onDrop={handleDrop}
         onClick={() => !isProcessing && fileInputRef.current?.click()}
         className={cn(
-          "relative border-2 border-dashed rounded-2xl p-10 text-center transition-all cursor-pointer overflow-hidden",
-          isDragging ? "border-primary bg-primary/5" : "border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/30",
+          "relative border-2 border-dashed rounded-3xl p-10 text-center transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md shadow-inner",
+          isDragging ? "border-primary bg-primary/10 shadow-[0_0_30px_rgba(99,102,241,0.2)]" : "border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]",
           isProcessing && "opacity-70 cursor-not-allowed",
-          success && "border-emerald-500/50 bg-emerald-500/5",
-          error && "border-red-500/50 bg-red-500/5"
+          success && "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_30px_rgba(16,185,129,0.2)]",
+          error && "border-red-500/50 bg-red-500/10"
         )}
       >
         <input
@@ -73,7 +73,7 @@ export function ZipUploader({ onUpload, isProcessing, error, success }: ZipUploa
           ) : error ? (
             <AlertCircle className="w-12 h-12 text-red-400" />
           ) : (
-            <div className="p-4 rounded-full bg-white/5 border border-white/10">
+            <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/10 shadow-[inset_0_0_15px_rgba(255,255,255,0.05)]">
               <UploadCloud className="w-8 h-8 text-slate-300" />
             </div>
           )}
@@ -94,8 +94,8 @@ export function ZipUploader({ onUpload, isProcessing, error, success }: ZipUploa
           </div>
 
           {!isProcessing && !success && !error && (
-            <div className="mt-2 inline-flex items-center gap-2 text-xs text-slate-500 bg-black/20 px-3 py-1.5 rounded-md">
-              <FileArchive className="w-3.5 h-3.5" />
+            <div className="mt-2 inline-flex items-center gap-2 text-xs text-slate-400 bg-black/30 border border-white/5 px-4 py-2 rounded-xl backdrop-blur-md">
+              <FileArchive className="w-4 h-4" />
               Only .zip files are supported
             </div>
           )}
