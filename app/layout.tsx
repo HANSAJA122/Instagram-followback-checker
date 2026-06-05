@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FollowBack Checker | Privacy-First Instagram Analyzer",
+  title: "FollowBack Checker",
   description: "Check who doesn't follow you back on Instagram safely. No password required, no API, 100% client-side local browser processing.",
   keywords: "Instagram, Follow Back, Follower Checker, Privacy Safe, Local Processing",
 };
