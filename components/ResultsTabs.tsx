@@ -21,7 +21,7 @@ export function ResultsTabs({ activeTab, onChange, counts }: ResultsTabsProps) {
   ];
 
   return (
-    <div className="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-4">
+    <div className="flex flex-nowrap overflow-x-auto hide-scrollbar gap-2 mb-6 border-b border-white/10 pb-4">
       {tabs.map(tab => {
         const isActive = activeTab === tab.id;
         const countData = counts[tab.id];

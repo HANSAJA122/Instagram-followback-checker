@@ -83,13 +83,13 @@ export function ZipUploader({ onUpload, isProcessing, error, success }: ZipUploa
               {isProcessing ? 'Parsing ZIP locally...' : 
                success ? 'Analysis Complete!' :
                error ? 'Upload Failed' :
-               'Upload Instagram Export ZIP'}
+               'Upload ZIP File'}
             </h3>
             <p className="text-slate-400 text-sm max-w-sm mx-auto">
               {isProcessing ? 'Extracting followers and following data. This stays in your browser.' : 
                success ? 'Your results are ready below.' :
                error ? error :
-               'Upload the original ZIP file downloaded from Instagram.'}
+               'Recommended: Upload the original ZIP file downloaded from Instagram.'}
             </p>
           </div>
 

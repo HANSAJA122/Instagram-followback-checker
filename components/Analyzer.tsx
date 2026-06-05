@@ -283,9 +283,9 @@ export function Analyzer() {
         )}
 
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">{result ? 'Analyzer' : 'Upload ZIP or Files'}</h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Process your Instagram export locally. No data leaves your browser.
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">{result ? 'Analyzer' : 'Upload Instagram Export'}</h2>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto px-4">
+            Choose ZIP upload for the easiest experience, or switch to manual files if needed.
           </p>
         </div>
 
@@ -298,40 +298,35 @@ export function Analyzer() {
               exit={{ opacity: 0, y: -20 }}
               className="max-w-3xl mx-auto"
             >
-              {/* Upload Tabs */}
-              <div className="flex justify-center mb-8">
-                <div className="bg-white/5 p-1.5 rounded-2xl inline-flex gap-1 border border-white/10">
-                  <button
-                    onClick={() => setActiveUploadTab('zip')}
-                    className={cn("flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium transition-all", activeUploadTab === 'zip' ? "bg-primary text-white shadow-lg" : "text-slate-400 hover:text-white hover:bg-white/5")}
-                  >
-                    <FileArchive className="w-4 h-4" />
-                    ZIP Upload
-                  </button>
-                  <button
-                    onClick={() => setActiveUploadTab('manual')}
-                    className={cn("flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-medium transition-all", activeUploadTab === 'manual' ? "bg-primary text-white shadow-lg" : "text-slate-400 hover:text-white hover:bg-white/5")}
-                  >
-                    <FileText className="w-4 h-4" />
-                    Manual Files
-                  </button>
+              {/* Upload Content Card */}
+              <div className="bg-white/5 border border-white/10 rounded-3xl p-4 md:p-6 transition-all duration-300">
+                {/* Switcher */}
+                <div className="flex justify-center mb-8">
+                  <div className="bg-black/20 p-1.5 rounded-xl inline-flex gap-1 border border-white/5 relative">
+                    <button
+                      onClick={() => setActiveUploadTab('zip')}
+                      className={cn("relative z-10 px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300", activeUploadTab === 'zip' ? "text-white" : "text-slate-400 hover:text-slate-200")}
+                    >
+                      {activeUploadTab === 'zip' && (
+                        <motion.div layoutId="uploadTabIndicator" className="absolute inset-0 bg-primary rounded-lg -z-10 shadow-lg shadow-primary/25" />
+                      )}
+                      ZIP Upload
+                    </button>
+                    <button
+                      onClick={() => setActiveUploadTab('manual')}
+                      className={cn("relative z-10 px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300", activeUploadTab === 'manual' ? "text-white" : "text-slate-400 hover:text-slate-200")}
+                    >
+                      {activeUploadTab === 'manual' && (
+                        <motion.div layoutId="uploadTabIndicator" className="absolute inset-0 bg-primary rounded-lg -z-10 shadow-lg shadow-primary/25" />
+                      )}
+                      Manual Files
+                    </button>
+                  </div>
                 </div>
-              </div>
 
-              {/* Upload Content */}
-              <div className="bg-white/5 border border-white/10 rounded-3xl p-2">
                 <AnimatePresence mode="wait">
-                  {activeUploadTab === 'folder' && (
-                    <motion.div key="folder" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                      <FolderUploader 
-                        onUpload={handleFolderUpload}
-                        isProcessing={isProcessing}
-                        error={error}
-                      />
-                    </motion.div>
-                  )}
                   {activeUploadTab === 'zip' && (
-                    <motion.div key="zip" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                    <motion.div key="zip" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
                       <ZipUploader 
                         onUpload={handleZipUpload}
                         isProcessing={isProcessing}
@@ -340,13 +335,17 @@ export function Analyzer() {
                     </motion.div>
                   )}
                   {activeUploadTab === 'manual' && (
-                    <motion.div key="manual" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                    <motion.div key="manual" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
                       <ManualJsonUploader 
                         onFollowersUpload={(content, name) => setFollowersContent({content, name})}
                         onFollowingUpload={(content, name) => setFollowingContent({content, name})}
                         followersUploaded={!!followersContent}
                         followingUploaded={!!followingContent}
                         onAnalyze={handleManualAnalyze}
+                        onClear={() => {
+                          setFollowersContent(null);
+                          setFollowingContent(null);
+                        }}
                       />
                     </motion.div>
                   )}

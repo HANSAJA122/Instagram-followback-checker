@@ -284,8 +284,8 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   key={user.username}
-                  className={`flex items-center justify-between p-3 rounded-xl transition-colors ${
-                    selectedUsers.has(user.username) ? 'bg-primary/10' : 'hover:bg-white/5'
+                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-4 rounded-xl transition-colors border sm:border-transparent ${
+                    selectedUsers.has(user.username) ? 'bg-primary/10 border-primary/20' : 'hover:bg-white/5 border-white/5 bg-white/[0.02] sm:bg-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-4">
@@ -306,38 +306,38 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                     {activeTab === 'alreadyChecked' ? (
                       <button
                         onClick={() => handleRestore(user.username)}
-                        className="p-2 text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/10 rounded-lg transition-colors flex items-center gap-1 text-xs font-medium"
+                        className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/10 rounded-xl sm:rounded-lg transition-colors flex items-center gap-2 text-sm sm:text-xs font-medium min-h-[44px]"
                         title="Restore User"
                       >
-                        <RotateCcw className="w-4 h-4" /> <span className="hidden sm:inline">Restore</span>
+                        <RotateCcw className="w-4 h-4" /> <span>Restore</span>
                       </button>
                     ) : (
                       <button
                         onClick={() => handleManualCheck(user.username)}
-                        className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors flex items-center gap-1 text-xs"
+                        className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-white hover:bg-white/10 rounded-xl sm:rounded-lg transition-colors flex items-center gap-1 text-sm sm:text-xs min-h-[44px]"
                         title="Mark as Checked (Hide)"
                       >
-                        <EyeOff className="w-4 h-4" />
+                        <EyeOff className="w-5 h-5 sm:w-4 sm:h-4" />
                       </button>
                     )}
 
                     <button
                       onClick={() => copyToClipboard(user.username)}
-                      className="p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                      className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-white hover:bg-white/10 rounded-xl sm:rounded-lg transition-colors flex items-center justify-center min-h-[44px]"
                       title="Copy Username"
                     >
-                      {copiedUser === user.username ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      {copiedUser === user.username ? <Check className="w-5 h-5 sm:w-4 sm:h-4 text-emerald-400" /> : <Copy className="w-5 h-5 sm:w-4 sm:h-4" />}
                     </button>
                     <button
                       onClick={() => openProfile(user.username)}
-                      className="p-2 text-slate-400 hover:text-[#E1306C] hover:bg-[#E1306C]/10 rounded-lg transition-colors"
+                      className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-[#E1306C] hover:bg-[#E1306C]/10 rounded-xl sm:rounded-lg transition-colors flex items-center justify-center min-h-[44px]"
                       title="Open Profile on Instagram"
                     >
-                      <InstagramIcon className="w-4 h-4" />
+                      <InstagramIcon className="w-5 h-5 sm:w-4 sm:h-4" />
                     </button>
                   </div>
                 </motion.li>

@@ -4,6 +4,7 @@ import { Hero } from '../components/Hero';
 import { TrustCards } from '../components/TrustCards';
 import { ExportGuide } from '../components/ExportGuide';
 import { Analyzer } from '../components/Analyzer';
+import { InstallGuide } from '../components/InstallGuide';
 import { PrivacyNotice } from '../components/PrivacyNotice';
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <TrustCards />
       <ExportGuide />
       <Analyzer />
+      <InstallGuide />
       <PrivacyNotice />
     </>
   );
