@@ -42,8 +42,8 @@ export function ManualJsonUploader({
     <div className="w-full">
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         <label className={cn(
-          "flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-3xl cursor-pointer transition-all duration-300 backdrop-blur-md shadow-inner",
-          followersUploaded ? "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.15)]" : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+          "glass-card-light flex flex-col items-center justify-center p-6 border-2 border-dashed cursor-pointer transition-all duration-300 shadow-inner",
+          followersUploaded ? "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.15)]" : "border-white/10 hover:border-white/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)]"
         )}>
           <FileCode2 className={cn("w-8 h-8 mb-3", followersUploaded ? "text-emerald-400" : "text-slate-400")} />
           <span className="text-base font-bold mb-1 text-center">Followers File</span>
@@ -59,8 +59,8 @@ export function ManualJsonUploader({
         </label>
 
         <label className={cn(
-          "flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-3xl cursor-pointer transition-all duration-300 backdrop-blur-md shadow-inner",
-          followingUploaded ? "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.15)]" : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+          "glass-card-light flex flex-col items-center justify-center p-6 border-2 border-dashed cursor-pointer transition-all duration-300 shadow-inner",
+          followingUploaded ? "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.15)]" : "border-white/10 hover:border-white/20 hover:bg-white/[0.05] hover:shadow-[0_0_15px_rgba(255,255,255,0.05)]"
         )}>
           <FileCode2 className={cn("w-8 h-8 mb-3", followingUploaded ? "text-emerald-400" : "text-slate-400")} />
           <span className="text-base font-bold mb-1 text-center">Following File</span>

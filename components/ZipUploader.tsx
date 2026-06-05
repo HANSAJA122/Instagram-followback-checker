@@ -49,8 +49,8 @@ export function ZipUploader({ onUpload, isProcessing, error, success }: ZipUploa
         onDrop={handleDrop}
         onClick={() => !isProcessing && fileInputRef.current?.click()}
         className={cn(
-          "relative border-2 border-dashed rounded-3xl p-10 text-center transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md shadow-inner",
-          isDragging ? "border-primary bg-primary/10 shadow-[0_0_30px_rgba(99,102,241,0.2)]" : "border-white/10 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]",
+          "glass-card-light relative border-2 border-dashed p-10 text-center transition-all duration-300 cursor-pointer overflow-hidden shadow-inner",
+          isDragging ? "border-primary bg-primary/10 shadow-[0_0_30px_rgba(99,102,241,0.2)]" : "border-white/10 hover:bg-white/[0.05] hover:border-white/20 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]",
           isProcessing && "opacity-70 cursor-not-allowed",
           success && "border-emerald-500/50 bg-emerald-500/10 shadow-[0_0_30px_rgba(16,185,129,0.2)]",
           error && "border-red-500/50 bg-red-500/10"

@@ -22,7 +22,7 @@ export function ExportGuide() {
           <p className="text-slate-400 text-lg">Follow these steps to safely export your data from Instagram.</p>
         </div>
 
-        <div className="glass-panel p-8 md:p-12 relative overflow-hidden group">
+        <div className="glass-card-light p-8 md:p-12 relative overflow-hidden group">
           {/* Subtle background glow */}
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 blur-[100px] rounded-full" />
           

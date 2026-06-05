@@ -84,7 +84,7 @@ export function InstallGuide() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* PC Card */}
-          <div className="glass-panel p-6 text-center hover:-translate-y-1 transition-all duration-300">
+          <div className="glass-card-light p-6 text-center hover:-translate-y-1 transition-all duration-300">
             <div className="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-blue-500/20 text-blue-400 shadow-[inset_0_0_10px_rgba(59,130,246,0.2)]">
               <Monitor className="w-6 h-6" />
             </div>
@@ -95,7 +95,7 @@ export function InstallGuide() {
           </div>
 
           {/* Android Card */}
-          <div className="glass-panel p-6 text-center hover:-translate-y-1 transition-all duration-300">
+          <div className="glass-card-light p-6 text-center hover:-translate-y-1 transition-all duration-300">
             <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/20 text-emerald-400 shadow-[inset_0_0_10px_rgba(16,185,129,0.2)]">
               <SmartphoneNfc className="w-6 h-6" />
             </div>
@@ -108,7 +108,7 @@ export function InstallGuide() {
           </div>
 
           {/* iPhone Card */}
-          <div className="glass-panel p-6 text-center hover:-translate-y-1 transition-all duration-300">
+          <div className="glass-card-light p-6 text-center hover:-translate-y-1 transition-all duration-300">
             <div className="w-12 h-12 bg-slate-200/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-slate-200/20 text-slate-200 shadow-[inset_0_0_10px_rgba(226,232,240,0.1)]">
               <Smartphone className="w-6 h-6" />
             </div>

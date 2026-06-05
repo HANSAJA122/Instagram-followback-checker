@@ -18,7 +18,7 @@ export function StatsCard({ title, value, icon: Icon, colorClass, delay = 0 }: S
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, delay }}
-      className="glass-panel p-6 relative overflow-hidden group hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-300"
+      className="glass-card-light p-6 relative overflow-hidden group hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-all duration-300"
     >
       {/* Hover gradient effect */}
       <div className={cn(

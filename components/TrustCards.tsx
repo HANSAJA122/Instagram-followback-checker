@@ -60,7 +60,7 @@ export function TrustCards() {
               <motion.div 
                 key={idx}
                 variants={itemVariants}
-                className="glass-panel p-6 hover:bg-white/[0.05] hover:-translate-y-1 transition-all duration-300"
+                className="glass-card-light p-6 hover:bg-white/[0.05] hover:-translate-y-1 transition-all duration-300"
               >
                 <div className={`w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-4 border border-white/10 ${card.color}`}>
                   <Icon className="w-6 h-6" />

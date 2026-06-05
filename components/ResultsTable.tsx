@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { InstagramUser } from '../types';
 import { Search, ExternalLink, Copy, Download, Check, EyeOff, RotateCcw, Trash2, ExternalLink as LinkIcon } from 'lucide-react';
 import { exportToCSV } from '../lib/csvExport';
@@ -26,6 +26,83 @@ const InstagramIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+interface UserRowProps {
+  user: InstagramUser;
+  isSelected: boolean;
+  activeTab?: string;
+  copiedUser: string | null;
+  onSelect: (username: string) => void;
+  onRestore: (username: string) => void;
+  onManualCheck: (username: string) => void;
+  onCopy: (username: string) => void;
+  onOpenProfile: (username: string) => void;
+}
+
+const UserRow = React.memo(function UserRow({
+  user, isSelected, activeTab, copiedUser, onSelect, onRestore, onManualCheck, onCopy, onOpenProfile
+}: UserRowProps) {
+  return (
+    <li
+      className={`glass-row flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-4 ${
+        isSelected ? 'bg-primary/20 border-primary/30 shadow-inner' : ''
+      }`}
+    >
+      <div className="flex items-center gap-4">
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onChange={() => onSelect(user.username)}
+          className="w-4 h-4 rounded border-white/20 bg-black/20 text-primary focus:ring-primary focus:ring-offset-background"
+        />
+        <div className="flex flex-col">
+          <span className="font-medium text-slate-200">{user.username}</span>
+          {user.timestamp && (
+            <span className="text-xs text-slate-500">
+              {activeTab === 'alreadyChecked' ? 'Checked on ' : ''}
+              {new Date(user.timestamp * 1000).toLocaleDateString()}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+        {activeTab === 'alreadyChecked' ? (
+          <button
+            onClick={() => onRestore(user.username)}
+            className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/10 rounded-xl sm:rounded-lg transition-colors flex items-center gap-2 text-sm sm:text-xs font-medium min-h-[44px]"
+            title="Restore User"
+          >
+            <RotateCcw className="w-4 h-4" /> <span>Restore</span>
+          </button>
+        ) : (
+          <button
+            onClick={() => onManualCheck(user.username)}
+            className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-white hover:bg-white/10 rounded-xl sm:rounded-lg transition-colors flex items-center gap-1 text-sm sm:text-xs min-h-[44px]"
+            title="Mark as Checked (Hide)"
+          >
+            <EyeOff className="w-5 h-5 sm:w-4 sm:h-4" />
+          </button>
+        )}
+
+        <button
+          onClick={() => onCopy(user.username)}
+          className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-white hover:bg-white/10 rounded-xl sm:rounded-lg transition-colors flex items-center justify-center min-h-[44px]"
+          title="Copy Username"
+        >
+          {copiedUser === user.username ? <Check className="w-5 h-5 sm:w-4 sm:h-4 text-emerald-400" /> : <Copy className="w-5 h-5 sm:w-4 sm:h-4" />}
+        </button>
+        <button
+          onClick={() => onOpenProfile(user.username)}
+          className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-[#E1306C] hover:bg-[#E1306C]/10 rounded-xl sm:rounded-lg transition-colors flex items-center justify-center min-h-[44px]"
+          title="Open Profile on Instagram"
+        >
+          <InstagramIcon className="w-5 h-5 sm:w-4 sm:h-4" />
+        </button>
+      </div>
+    </li>
+  );
+});
+
 interface ResultsTableProps {
   users: InstagramUser[];
   title: string;
@@ -42,14 +119,15 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
   const [copiedUser, setCopiedUser] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isClearModalOpen, setIsClearModalOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(100);
 
   const [autoHide, setAutoHide] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3000);
-  };
+  }, []);
 
   const filteredUsers = useMemo(() => {
     return users
@@ -60,42 +138,51 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
       });
   }, [users, searchTerm, sortOrder]);
 
-  // Reset selection when tab changes
+  const visibleUsers = useMemo(() => {
+    return filteredUsers.slice(0, visibleCount);
+  }, [filteredUsers, visibleCount]);
+
+  // Reset selection and visible count when tab changes
   useEffect(() => {
     setSelectedUsers(new Set());
+    setVisibleCount(100);
   }, [activeTab]);
 
-  const handleSelectAll = () => {
+  // Reset visible count on search
+  useEffect(() => {
+    setVisibleCount(100);
+  }, [searchTerm]);
+
+  const handleSelectAll = useCallback(() => {
     if (selectedUsers.size === filteredUsers.length) {
       setSelectedUsers(new Set());
     } else {
       setSelectedUsers(new Set(filteredUsers.map(u => u.username)));
     }
-  };
+  }, [selectedUsers.size, filteredUsers]);
 
-  const handleSelect = (username: string) => {
-    const newSelected = new Set(selectedUsers);
-    if (newSelected.has(username)) {
-      newSelected.delete(username);
-    } else {
-      newSelected.add(username);
-    }
-    setSelectedUsers(newSelected);
-  };
+  const handleSelect = useCallback((username: string) => {
+    setSelectedUsers(prev => {
+      const newSelected = new Set(prev);
+      if (newSelected.has(username)) newSelected.delete(username);
+      else newSelected.add(username);
+      return newSelected;
+    });
+  }, []);
 
-  const copyToClipboard = (username: string) => {
+  const copyToClipboard = useCallback((username: string) => {
     navigator.clipboard.writeText(username);
     setCopiedUser(username);
     setTimeout(() => setCopiedUser(null), 2000);
-  };
+  }, []);
 
-  const openProfile = (username: string) => {
+  const openProfile = useCallback((username: string) => {
     window.open(`https://www.instagram.com/${username}/`, '_blank', 'noopener,noreferrer');
     if (autoHide && activeTab !== 'alreadyChecked' && onCheckUsers) {
       onCheckUsers([username]);
       showToast('Profile opened and moved to Already Checked');
     }
-  };
+  }, [autoHide, activeTab, onCheckUsers, showToast]);
 
   const handleOpenProfiles = () => {
     if (selectedUsers.size === 0) return;
@@ -126,19 +213,19 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
     exportToCSV(filteredUsers, `${title.replace(/\s+/g, '_').toLowerCase()}_export`);
   };
 
-  const handleManualCheck = (username: string) => {
+  const handleManualCheck = useCallback((username: string) => {
     if (onCheckUsers) {
       onCheckUsers([username]);
       showToast('Moved to Already Checked');
     }
-  };
+  }, [onCheckUsers, showToast]);
 
-  const handleRestore = (username: string) => {
+  const handleRestore = useCallback((username: string) => {
     if (onRestoreUsers) {
       onRestoreUsers([username]);
       showToast('User restored');
     }
-  };
+  }, [onRestoreUsers, showToast]);
 
   const handleRestoreSelected = () => {
     if (onRestoreUsers && selectedUsers.size > 0) {
@@ -156,8 +243,12 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
     setIsClearModalOpen(false);
   };
 
+  const loadMore = useCallback(() => {
+    setVisibleCount(prev => prev + 100);
+  }, []);
+
   return (
-    <div className="glass-panel overflow-hidden flex flex-col h-[600px] relative">
+    <div className="glass-panel-heavy overflow-hidden flex flex-col h-[600px] relative">
       {/* Toast Notification */}
       <AnimatePresence>
         {toastMessage && (
@@ -276,74 +367,34 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
             <p>No users found</p>
           </div>
         ) : (
-          <ul className="space-y-1">
-            <AnimatePresence>
-              {filteredUsers.map((user) => (
-                <motion.li
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
+          <div className="flex flex-col h-full">
+            <ul className="space-y-1">
+              {visibleUsers.map((user) => (
+                <UserRow
                   key={user.username}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 gap-4 rounded-xl transition-all duration-300 border sm:border-transparent ${
-                    selectedUsers.has(user.username) ? 'bg-primary/20 border-primary/30 shadow-inner' : 'hover:bg-white/[0.04] border-white/5 bg-white/[0.01] sm:bg-transparent'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <input
-                      type="checkbox"
-                      checked={selectedUsers.has(user.username)}
-                      onChange={() => handleSelect(user.username)}
-                      className="w-4 h-4 rounded border-white/20 bg-black/20 text-primary focus:ring-primary focus:ring-offset-background"
-                    />
-                    <div className="flex flex-col">
-                      <span className="font-medium text-slate-200">{user.username}</span>
-                      {user.timestamp && (
-                        <span className="text-xs text-slate-500">
-                          {activeTab === 'alreadyChecked' ? 'Checked on ' : ''}
-                          {new Date(user.timestamp * 1000).toLocaleDateString()}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                    {activeTab === 'alreadyChecked' ? (
-                      <button
-                        onClick={() => handleRestore(user.username)}
-                        className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-emerald-400 hover:text-emerald-300 hover:bg-emerald-400/10 rounded-xl sm:rounded-lg transition-colors flex items-center gap-2 text-sm sm:text-xs font-medium min-h-[44px]"
-                        title="Restore User"
-                      >
-                        <RotateCcw className="w-4 h-4" /> <span>Restore</span>
-                      </button>
-                    ) : (
-                      <button
-                        onClick={() => handleManualCheck(user.username)}
-                        className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-white hover:bg-white/10 rounded-xl sm:rounded-lg transition-colors flex items-center gap-1 text-sm sm:text-xs min-h-[44px]"
-                        title="Mark as Checked (Hide)"
-                      >
-                        <EyeOff className="w-5 h-5 sm:w-4 sm:h-4" />
-                      </button>
-                    )}
-
-                    <button
-                      onClick={() => copyToClipboard(user.username)}
-                      className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-white hover:bg-white/10 rounded-xl sm:rounded-lg transition-colors flex items-center justify-center min-h-[44px]"
-                      title="Copy Username"
-                    >
-                      {copiedUser === user.username ? <Check className="w-5 h-5 sm:w-4 sm:h-4 text-emerald-400" /> : <Copy className="w-5 h-5 sm:w-4 sm:h-4" />}
-                    </button>
-                    <button
-                      onClick={() => openProfile(user.username)}
-                      className="p-3 sm:p-2 flex-1 sm:flex-none justify-center text-slate-400 hover:text-[#E1306C] hover:bg-[#E1306C]/10 rounded-xl sm:rounded-lg transition-colors flex items-center justify-center min-h-[44px]"
-                      title="Open Profile on Instagram"
-                    >
-                      <InstagramIcon className="w-5 h-5 sm:w-4 sm:h-4" />
-                    </button>
-                  </div>
-                </motion.li>
+                  user={user}
+                  isSelected={selectedUsers.has(user.username)}
+                  activeTab={activeTab}
+                  copiedUser={copiedUser}
+                  onSelect={handleSelect}
+                  onRestore={handleRestore}
+                  onManualCheck={handleManualCheck}
+                  onCopy={copyToClipboard}
+                  onOpenProfile={openProfile}
+                />
               ))}
-            </AnimatePresence>
-          </ul>
+            </ul>
+            {visibleCount < filteredUsers.length && (
+              <div className="py-6 flex justify-center mt-4">
+                <button
+                  onClick={loadMore}
+                  className="glass-button px-6 py-3 text-sm font-semibold text-white flex items-center gap-2 hover:-translate-y-1 transition-all"
+                >
+                  Load More ({filteredUsers.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
@@ -357,7 +408,7 @@ export function ResultsTable({ users, title, activeTab, onCheckUsers, onRestoreU
       {/* Clear History Confirmation Modal */}
       {isClearModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[var(--color-card)] border border-[var(--color-card-border)] rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+          <div className="glass-panel-heavy p-6 max-w-sm w-full">
             <h3 className="text-xl font-bold mb-2">Clear Checked History?</h3>
             <p className="text-slate-400 mb-6 text-sm">
               This will unhide all previously checked users and restore them to their original tabs. This action cannot be undone.

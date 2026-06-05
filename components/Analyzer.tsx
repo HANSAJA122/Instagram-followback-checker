@@ -299,7 +299,7 @@ export function Analyzer() {
               className="max-w-3xl mx-auto"
             >
               {/* Upload Content Card */}
-              <div className="glass-panel p-4 md:p-8 transition-all duration-300">
+              <div className="glass-panel-heavy p-4 md:p-8 transition-all duration-300">
                 {/* Switcher */}
                 <div className="flex justify-center mb-8">
                   <div className="bg-black/30 p-1.5 rounded-2xl inline-flex gap-1 border border-white/5 shadow-inner relative backdrop-blur-xl">
